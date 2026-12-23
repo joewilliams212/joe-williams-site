@@ -3,6 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Only opaque campaign codes are accepted. Keep them out of outgoing referrers.
+  const campaign = /^#r=([0-9a-f]{24})$/.exec(location.hash);
+  if (campaign) {
+    const policy = document.createElement('meta');
+    policy.name = 'referrer';
+    policy.content = 'origin';
+    document.head.append(policy);
+    const base = document.createElement('base');
+    base.href = '/';
+    document.head.append(base);
+    history.replaceState(null, '', '/r/' + campaign[1] + '/');
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelector('.skip-link').href = location.pathname + '#main';
+    });
+  }
+</script>
 <title>Joseph Williams | Financial Platforms &amp; Product Leadership</title>
 <meta name="description" content="Joseph Williams works across credit, payments and financial product strategy. Review his executive profile, public work sample and selected ventures.">
 <link rel="stylesheet" href="style.css">
