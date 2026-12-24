@@ -8,7 +8,7 @@
 <title>Page unavailable | Joseph Williams</title>
 <script>
   // Recover a bookmarked campaign path on static hosting.
-  const route = /^\/r\/([0-9a-f]{24})\/$/.exec(location.pathname);
+  const route = /^\/r\/([0-9a-f]{24})\/?$/.exec(location.pathname);
   if (route) location.replace('/#r=' + route[1]);
 </script>
 <link rel="stylesheet" href="/style.css">
