@@ -1,0 +1,26 @@
+name: Portfolio navigation acceptance
+on:
+  pull_request:
+    paths:
+      - '**/index.html'
+      - 'index.html'
+      - 'style.css'
+      - '.github/workflows/navigation-check.yml'
+      - '.github/tests/navigation.py'
+permissions:
+  contents: read
+jobs:
+  navigation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test dependency
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Verify desktop and mobile navigation
+        run: python .github/tests/navigation.py
