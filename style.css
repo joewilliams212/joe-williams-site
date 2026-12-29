@@ -79,3 +79,8 @@ iframe { display: block; width: min(100%, 48rem); min-height: 26rem; border: 1px
   .work-grid { padding-block: 1.65rem; }
   iframe { min-height: 18rem; }
 }
+
+.portfolio-analytics-settings { max-width: 44rem; margin: 0 auto; padding: .5rem 1rem 1.3rem; }
+.portfolio-analytics-settings summary { cursor: pointer; font-weight: 500; }
+.portfolio-analytics-settings button { font: inherit; padding: .35rem .65rem; margin: .25rem; cursor: pointer; }
+.portfolio-analytics-settings button:disabled { cursor: default; }
