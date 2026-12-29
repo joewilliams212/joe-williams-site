@@ -18,7 +18,7 @@
   const summary = document.createElement("summary");
   summary.textContent = "Privacy & optional analytics choices";
   const notice = document.createElement("p");
-  notice.textContent = "Optional Google Analytics measures visits to public portfolio pages using cookies. No advertising, contact or form data. Analytics stays off unless you allow it. You can turn it off here at any time.";
+  notice.textContent = "Optional Google Analytics measures visits to public portfolio pages using cookies. No advertising, contact or form data. Google Analytics stays off unless you allow it. You can turn Google Analytics off here at any time. Existing Cloudflare Web Analytics runs separately.";
   const policy = document.createElement("a");
   policy.href = "https://policies.google.com/technologies/partner-sites";
   policy.rel = "noreferrer noopener";
